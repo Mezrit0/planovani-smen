@@ -1,0 +1,19 @@
+{
+  "rezim": "LIMIT",
+  "hodnota": 1,
+  "procesy": 4,
+  "max_ulozenych": 1000,
+
+  "pocet_dni": 7,
+  "prvni_den": "Po",
+  "smeny": ["D", "N"],
+  "lekari": {
+    "Adam": [], "Barbora": [], "Cyril": [], "David": [], "Eva": [], "Filip": []
+  },
+  "pravidla": [
+    {"veta": "Na každé službě právě dva lékaři", "typ": "tym", "min": 2, "max": 2},
+    {"veta": "V pátek jsou tři lékaři na konferenci", "typ": "tym", "lekari": ["Adam", "Barbora", "Cyril"], "dny": ["Pá"], "max": 0},
+    {"veta": "V pátek má David dovolenou", "typ": "tym", "lekari": ["David"], "dny": ["Pá"], "max": 0},
+    {"veta": "Nejvýše jedna služba denně", "typ": "pocet", "za": "den", "max": 1}
+  ]
+}
