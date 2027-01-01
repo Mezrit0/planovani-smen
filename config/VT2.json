@@ -1,0 +1,23 @@
+{
+  "rezim": "BEZ OMEZENI",
+  "hodnota": 10,
+  "procesy": 4,
+  "max_ulozenych": 1000,
+
+  "pocet_dni": 7,
+  "prvni_den": "Po",
+  "smeny": ["D", "N"],
+  "lekari": {
+    "Adam": [], "Barbora": [], "Cyril": [], "David": [], "Eva": []
+  },
+  "pravidla": [
+    {"veta": "Na každé službě právě jeden lékař", "typ": "tym", "min": 1, "max": 1},
+    {"veta": "Adam nemůže v pondělí a ve středu", "typ": "tym", "lekari": ["Adam"], "dny": ["Po", "St"], "max": 0},
+    {"veta": "Barbora nepracuje o víkendech", "typ": "tym", "lekari": ["Barbora"], "dny": ["So-Ne"], "max": 0},
+    {"veta": "Cyril může pouze v noci", "typ": "tym", "lekari": ["Cyril"], "smeny": ["D"], "max": 0},
+    {"veta": "David má týdně alespoň dvě služby", "typ": "pocet", "lekari": ["David"], "za": "tyden", "min": 2},
+    {"veta": "Eva má týdně nejvýše tři služby", "typ": "pocet", "lekari": ["Eva"], "za": "tyden", "max": 3},
+    {"veta": "Nejvýše jedna služba denně", "typ": "pocet", "za": "den", "max": 1},
+    {"veta": "Po noční nesmí být druhý den denní", "typ": "navaznost", "po": "N", "nesmi": "D"}
+  ]
+}
