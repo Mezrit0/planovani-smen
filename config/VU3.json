@@ -1,0 +1,31 @@
+{
+  "rezim": "LIMIT",
+  "hodnota": 10,
+  "procesy": 4,
+  "max_ulozenych": 1000,
+
+  "pocet_dni": 7,
+  "prvni_den": "Po",
+  "smeny": ["D", "N"],
+  "lekari": {
+    "Adam": ["chirurgie"],
+    "Barbora": ["chirurgie"],
+    "Cyril": ["chirurgie"],
+    "David": [],
+    "Eva": [],
+    "Filip": [],
+    "Gabriela": ["chirurgie", "intenzivní medicína"],
+    "Hana": ["anesteziologie"]
+  },
+  "pravidla": [
+    {"veta": "Na každé službě právě dva lékaři", "typ": "tym", "min": 2, "max": 2},
+    {"veta": "Alespoň jeden má atestaci z chirurgie", "typ": "tym", "lekari": ["chirurgie"], "min": 1},
+    {"veta": "Nejvýše jedna služba denně", "typ": "pocet", "za": "den", "max": 1},
+    {"veta": "David jen s Adamem nebo Gabrielou", "typ": "jen_s", "lekari": ["David"], "s": ["Adam", "Gabriela"]},
+    {"veta": "Barbora a Cyril nesmějí společně", "typ": "tym", "lekari": ["Barbora", "Cyril"], "max": 1},
+    {"veta": "Eva nemůže v úterý a ve čtvrtek", "typ": "tym", "lekari": ["Eva"], "dny": ["Út", "Čt"], "max": 0},
+    {"veta": "Filip může jen ve všední dny", "typ": "tym", "lekari": ["Filip"], "dny": ["So-Ne"], "max": 0},
+    {"veta": "Gabriela nesmí dvě noční po sobě", "typ": "max_v_rade", "lekari": ["Gabriela"], "smeny": ["N"], "max": 1},
+    {"veta": "Hana může jen denní", "typ": "tym", "lekari": ["Hana"], "smeny": ["N"], "max": 0}
+  ]
+}
