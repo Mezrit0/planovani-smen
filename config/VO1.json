@@ -1,0 +1,18 @@
+{
+  "rezim": "BEZ OMEZENI",
+  "hodnota": 10,
+  "procesy": 4,
+  "max_ulozenych": 1000,
+
+  "pocet_dni": 2,
+  "prvni_den": "Po",
+  "smeny": ["D", "N"],
+  "lekari": {
+    "Adam": [],
+    "Barbora": []
+  },
+  "pravidla": [
+    {"veta": "Na každé službě právě jeden lékař", "typ": "tym", "min": 1, "max": 1},
+    {"veta": "Nejvýše jedna služba denně", "typ": "pocet", "za": "den", "max": 1}
+  ]
+}
