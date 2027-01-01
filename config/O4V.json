@@ -1,0 +1,29 @@
+{
+  "rezim": "LIMIT",
+  "hodnota": 1,
+  "procesy": 4,
+  "max_ulozenych": 1000,
+
+  "pocet_dni": 28,
+  "prvni_den": "Po",
+  "smeny": ["D", "N"],
+  "lekari": {
+    "Adam": [], "Barbora": [], "Cyril": [], "David": [], "Eva": [],
+    "Filip": [], "Gabriela": [], "Hana": [], "Ivan": [], "Jana": []
+  },
+  "pravidla": [
+    {"veta": "Ve všední dny jsou na denní tři", "typ": "tym", "dny": ["Po-Pá"], "smeny": ["D"], "min": 3, "max": 3},
+    {"veta": "O víkendu jsou na denní dva", "typ": "tym", "dny": ["So-Ne"], "smeny": ["D"], "min": 2, "max": 2},
+    {"veta": "Na noční jsou vždy dva", "typ": "tym", "smeny": ["N"], "min": 2, "max": 2},
+    {"veta": "Nejvýše jedna služba denně", "typ": "pocet", "za": "den", "max": 1},
+    {"veta": "Adam má druhý týden dovolenou", "typ": "tym", "lekari": ["Adam"], "dny": ["8-14"], "max": 0},
+    {"veta": "Barbora nemůže v pondělí kromě posledního", "typ": "tym", "lekari": ["Barbora"], "dny": ["Po"], "krome": [22], "max": 0},
+    {"veta": "Cyril první dva týdny jen denní", "typ": "tym", "lekari": ["Cyril"], "dny": ["1-14"], "smeny": ["N"], "max": 0},
+    {"veta": "David má nejvýše osm služeb za období", "typ": "pocet", "lekari": ["David"], "za": "obdobi", "max": 8},
+    {"veta": "Eva a Filip spolu jen o víkendu", "typ": "tym", "lekari": ["Eva", "Filip"], "dny": ["Po-Pá"], "max": 1},
+    {"veta": "Gabriela nejvýše tři dny za sebou", "typ": "max_v_rade", "lekari": ["Gabriela"], "max": 3},
+    {"veta": "Hana má každý týden alespoň jednu denní", "typ": "pocet", "lekari": ["Hana"], "smeny": ["D"], "za": "tyden", "min": 1},
+    {"veta": "Ivan preferuje noční", "typ": "preference", "lekari": ["Ivan"], "smeny": ["N"]},
+    {"veta": "Jana preferuje denní", "typ": "preference", "lekari": ["Jana"], "smeny": ["D"]}
+  ]
+}
